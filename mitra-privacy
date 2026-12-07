@@ -1,0 +1,291 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy and Child Safety Standards of Mitra Sarv Samaj Seva Foundation.">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy | Mitra Sarv Samaj Seva Foundation</title>
+  <style>
+    :root {
+      --primary: #174c3c;
+      --accent: #c99b43;
+      --ink: #26332e;
+      --muted: #68756f;
+      --paper: #ffffff;
+      --page: #f3f6f3;
+      --line: #e3e9e4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.75;
+    }
+    .hero {
+      padding: 58px 20px 48px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #123d32, #23634d);
+      border-bottom: 5px solid var(--accent);
+    }
+    .hero .eyebrow {
+      margin: 0 0 12px;
+      color: #e8d5a8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 900px;
+      margin: 0 auto 10px;
+      font-size: clamp(27px, 5vw, 42px);
+      line-height: 1.2;
+    }
+    .hero .hindi { margin: 8px 0 12px; color: #f3e6c8; font-size: 19px; }
+    .hero .subtitle { margin: 0; color: #e2eee8; font-size: 15px; }
+    .meta { margin-top: 22px; color: #e2eee8; font-size: 13px; }
+    .container { width: min(920px, calc(100% - 32px)); margin: 34px auto 60px; }
+    .intro, .policy-section, .contact, .footer {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(22, 55, 39, .045);
+    }
+    .intro { padding: 24px 26px; margin-bottom: 20px; }
+    .policy-section { padding: 25px 28px; margin: 16px 0; }
+    h2 {
+      margin: 0 0 14px;
+      color: var(--primary);
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    h3 { margin: 20px 0 8px; color: var(--primary); font-size: 16px; }
+    p { margin: 9px 0; }
+    ul { margin: 8px 0 12px; padding-left: 23px; }
+    li { margin: 5px 0; }
+    .section-number {
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .contact { padding: 26px 28px; margin-top: 18px; }
+    .contact a { color: var(--primary); overflow-wrap: anywhere; }
+    .notice {
+      padding: 15px 17px;
+      margin-top: 16px;
+      background: #f8f5ec;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .footer {
+      padding: 22px;
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer strong { color: var(--primary); }
+    @media (max-width: 600px) {
+      .hero { padding: 44px 18px 36px; }
+      .container { width: min(100% - 22px, 920px); margin-top: 18px; }
+      .intro, .policy-section, .contact { padding: 20px 18px; }
+      h2 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Privacy • Transparency • Trust • Safety</p>
+    <h1>MITRA SARV SAMAJ SEVA FOUNDATION</h1>
+    <p class="hindi">मित्र सर्व समाज सेवा फाउंडेशन</p>
+    <p class="subtitle">Privacy Policy &amp; Child Safety Standards</p>
+    <div class="meta">Effective Date: 14 November 2026 &nbsp;|&nbsp; Region: India</div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Privacy Policy</h2>
+      <p>Your trust matters to us. This policy explains how Mitra Sarv Samaj Seva Foundation handles personal information when you use the Mitra Sarv Samaj Seva Foundation mobile application, website and related services.</p>
+      <p>This Privacy Policy describes how information may be collected, used, stored, disclosed and deleted when you interact with our services.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">01.</span>Introduction</h2>
+      <p>Mitra Sarv Samaj Seva Foundation ("we", "our", "us") refers to Mitra Sarv Samaj Seva Foundation and the team responsible for operating the Mitra Sarv Samaj Seva Foundation mobile application and related services.</p>
+      <p>Our platform may provide social-work updates, public notices, information about welfare initiatives, community activities, scheme information and help or contact services.</p>
+      <p>We aim to handle information in accordance with applicable Indian data-protection laws and relevant Google Play policies.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">02.</span>Information We Collect</h2>
+      <p>The information we process depends on the features you use and the information you choose to provide.</p>
+      <h3>A. Personal and Contact Information</h3>
+      <ul><li>Name and mobile number.</li><li>Email address and contact details, if provided.</li><li>Address or general location details entered by you.</li><li>Profile information and photograph, if uploaded.</li></ul>
+      <h3>B. Applications and Submitted Documents</h3>
+      <p>If you apply for a welfare scheme, assistance programme or other service, we may process information and supporting documents you submit, where required for that specific application.</p>
+      <h3>C. Technical Information</h3>
+      <p>Depending on implemented technology, technical information may include device type, operating system, app version, diagnostic reports, crash logs and service usage information.</p>
+      <h3>D. Information You Send Us</h3>
+      <p>We may retain enquiries, feedback, complaints and other communications you voluntarily send to us.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">03.</span>App Permissions</h2>
+      <p>The application may request device permissions when needed for an optional feature.</p>
+      <h3>Photos and Media</h3><p>Access may be requested when you choose to select and upload a profile photograph or supporting document.</p>
+      <h3>Camera</h3><p>If camera functionality is implemented, permission may be requested to capture a photograph or document.</p>
+      <h3>Notifications</h3><p>Notifications may be used for important notices, service announcements and relevant updates.</p>
+      <h3>Internet Access</h3><p>Network access may be used to load content, submit information and retrieve updates.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">04.</span>How We Use Information</h2>
+      <ul><li>To create and manage accounts, where supported.</li><li>To process requests, applications and enquiries.</li><li>To provide information about welfare schemes.</li><li>To send relevant service notifications.</li><li>To respond to support requests.</li><li>To maintain service reliability and security.</li><li>To meet applicable legal obligations.</li></ul>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">05.</span>Sharing of Information</h2>
+      <p>We do not sell your personal information to third parties. Information may be shared only when reasonably necessary for the services described in this policy or as permitted or required by law.</p>
+      <h3>Service Providers</h3><p>Hosting providers, authentication providers, cloud storage services, notification services and other integrated providers may process relevant information on our behalf.</p>
+      <h3>Legal and Security Reasons</h3><p>Information may be disclosed when required by applicable law or valid legal process.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">06.</span>Data Security</h2>
+      <p>We aim to protect personal information through appropriate technical and organisational safeguards, including access controls, secure connections and restricted administrative access where implemented.</p>
+      <p>No electronic storage or internet transmission method can be guaranteed to be completely secure.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">07.</span>Retention and Deletion</h2>
+      <p>We retain personal information only for as long as reasonably necessary to provide relevant services, fulfil the purpose for which it was collected, meet legal obligations and resolve disputes.</p>
+      <h3>Requesting Account or Data Deletion</h3>
+      <p>If account creation is supported, users may request account and associated data deletion through the available in-app deletion option or the designated external deletion request facility.</p>
+      <p>Contact us using the details provided below and include "Mitra Sarv Samaj Seva Foundation Account Deletion Request" in your message.</p>
+      <p>Deleting the application from your device does not, by itself, delete information stored on our servers.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">08.</span>Your Privacy Rights</h2>
+      <p>Subject to applicable law, you may request access to your personal information, correction of inaccurate details, deletion of eligible information or withdrawal of consent where applicable.</p>
+      <p>You can contact us to exercise applicable rights. We may need to verify your identity before processing a request.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">09.</span>Children's Privacy</h2>
+      <p>Mitra Sarv Samaj Seva Foundation is not intended to collect personal information from children in violation of applicable law.</p>
+      <p>Where a service is intended for children or involves children's information, appropriate safeguards, notices and parental consent will be applied where legally required.</p>
+      <p>If you believe that a child has provided personal information inappropriately, please contact us so that we can review the situation.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">10.</span>Third-Party Services and Links</h2>
+      <p>Our app or website may contain links to external websites or integrate third-party services. These services may have their own privacy policies and data practices.</p>
+      <p>Where Google Firebase, Google Play Services or other SDKs are integrated, their actual data processing must be reflected in our disclosures.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">11.</span>International Data Transfers</h2>
+      <p>Depending on hosting infrastructure and third-party providers actually used, information may be processed or stored outside your state or country. Applicable legal requirements and safeguards will be followed.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">12.</span>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy to reflect changes in services, technology, legal obligations or data practices. The latest version will be published on this page with its revised effective date.</p>
+    </section>
+
+    <section class="contact">
+      <h2><span class="section-number">13.</span>Contact Us</h2>
+      <p>If you have questions about this Privacy Policy, wish to exercise your privacy rights or want to request deletion of your information, contact us.</p>
+      <p><strong>Mitra Sarv Samaj Seva Foundation</strong></p>
+      <p>App Name: Mitra Sarv Samaj Seva Foundation</p>
+      <p>Privacy Contact: <a href="mailto:info@morihix.com">info@morihix.com</a></p>
+      <p>Address: Balotra, Rajasthan, India</p>
+      <p>Website: <a href="https://morihix.com" target="_blank" rel="noopener">https://morihix.com</a></p>
+    </section>
+
+    <section class="policy-section">
+      <h2>CHILD PROTECTION POLICY</h2>
+      <h2><span class="section-number">14.</span>Child Safety Standards Policy</h2>
+      <p>Mitra Sarv Samaj Seva Foundation is committed to maintaining a safe environment and protecting children from Child Sexual Abuse and Exploitation (CSAE).</p>
+      <p>These Child Safety Standards apply to the Mitra Sarv Samaj Seva Foundation mobile application, its users, content and any relevant community features operated by Mitra Sarv Samaj Seva Foundation.</p>
+      <p>We do not tolerate child sexual abuse, child exploitation, grooming or any activity that places a child at risk.</p>
+      <p><strong>Zero-Tolerance Commitment:</strong> Any content or behaviour involving child sexual abuse or exploitation is strictly prohibited.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">15.</span>Zero Tolerance Policy Against CSAE</h2>
+      <p>Mitra Sarv Samaj Seva Foundation strictly prohibits Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM).</p>
+      <p>Prohibited activities include, but are not limited to:</p>
+      <ul><li>Creating, uploading, sharing or distributing CSAM.</li><li>Sexual exploitation or abuse of children.</li><li>Grooming or attempting to groom a child.</li><li>Sexualisation of minors.</li><li>Sextortion or threats involving a minor.</li><li>Trafficking or solicitation of children for sexual exploitation.</li><li>Any attempt to facilitate or encourage child abuse.</li></ul>
+      <p>Users must not use Mitra Sarv Samaj Seva Foundation or any associated service to create, store, request, promote or distribute content that exploits or endangers children.</p>
+      <p>Violations may result in content removal, account restrictions or termination, and reporting to relevant authorities where required.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">16.</span>Reporting and User Feedback Mechanism</h2>
+      <p>Users are encouraged to report any suspected child abuse, exploitation, inappropriate content or safety concern associated with Mitra Sarv Samaj Seva Foundation.</p>
+      <h3>How to Report</h3>
+      <ul><li>Use the in-app Report, Help or Contact option to submit a child safety concern, where available.</li><li>Contact our designated Child Safety Contact using the email address listed in this policy.</li><li>Provide relevant information about the concern without downloading, forwarding or redistributing suspected illegal material.</li></ul>
+      <h3>Child Safety Reporting</h3>
+      <p>Email: <a href="mailto:info@morihix.com">info@morihix.com</a></p>
+      <p>Subject: Child Safety Report – Mitra Sarv Samaj Seva Foundation</p>
+      <p>Reports will be reviewed by authorised personnel and handled with appropriate confidentiality.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">17.</span>Review, Investigation and Appropriate Action</h2>
+      <p>When Mitra Sarv Samaj Seva Foundation obtains actual knowledge of suspected CSAM or child sexual exploitation connected with its services, it will take appropriate action in accordance with applicable law and its published standards.</p>
+      <p>Appropriate action may include:</p>
+      <ul><li>Reviewing the reported concern.</li><li>Restricting access to or removing prohibited content.</li><li>Suspending or terminating violating accounts, where applicable.</li><li>Preserving relevant information where legally required.</li><li>Reporting confirmed CSAM to the appropriate authority.</li><li>Cooperating with lawful investigations.</li></ul>
+      <p>We will not knowingly allow our services to be used to distribute or facilitate child exploitation.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">18.</span>Compliance with Child Safety Laws</h2>
+      <p>Mitra Sarv Samaj Seva Foundation aims to comply with applicable child protection and online safety laws and regulations.</p>
+      <p>This includes applicable laws in India and other jurisdictions in which the application is made available.</p>
+      <p>Where legally required, confirmed CSAM incidents will be reported to the relevant regional authority or law enforcement agency.</p>
+      <p>We will cooperate with appropriate authorities in accordance with applicable legal requirements.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">19.</span>Designated Child Safety Point of Contact</h2>
+      <p>Mitra Sarv Samaj Seva Foundation designates a responsible representative to receive communications regarding Child Sexual Abuse and Exploitation (CSAE), Child Sexual Abuse Material (CSAM) and compliance with applicable child safety standards.</p>
+      <h3>Child Safety Point of Contact</h3>
+      <p>Organisation: Mitra Sarv Samaj Seva Foundation</p>
+      <p>Responsible Representative: Mox Rathore</p>
+      <p>Email: <a href="mailto:info@morihix.com">info@morihix.com</a></p>
+      <p>Location: Balotra, Rajasthan, India</p>
+      <p>The designated representative is responsible for receiving relevant notifications, coordinating reviews and taking appropriate action in accordance with the organisation's child safety procedures.</p>
+    </section>
+
+    <section class="policy-section">
+      <h2><span class="section-number">20.</span>Policy Updates</h2>
+      <p>Mitra Sarv Samaj Seva Foundation may update these Child Safety Standards when necessary to reflect changes in applicable laws, platform requirements or organisational procedures.</p>
+      <p>The latest version will remain publicly accessible on this page.</p>
+    </section>
+
+    <section class="footer">
+      <p><strong>Mitra Sarv Samaj Seva Foundation</strong></p>
+      <p>Serving the community with transparency and responsibility.</p>
+      <p>Privacy Policy &amp; Child Safety Standards</p>
+      <p>© 2026 Mitra Sarv Samaj Seva Foundation. All rights reserved.</p>
+      <p>Powered by Morihix<br>Designed &amp; Developed by Morihix Pvt. Ltd.</p>
+    </section>
+  </main>
+</body>
+</html>
+'''
+path = Path("/mnt/data/mitra_sarv_samaj_seva_foundation_privacy_policy.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size} bytes)")
