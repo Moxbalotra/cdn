@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182e">
+<meta name="description" content="A beautiful live-sky link in bio page.">
+<title>Live Sky | Link in Bio</title>
+<style>
+:root{--ink:#10182e;--glass:rgba(16,25,54,.50);--line:rgba(255,255,255,.23);--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white);background:#10182e;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,#111a35 0%,#344b78 58%,#e48d75 100%);transition:background 1.2s ease}
+.sky:before,.sky:after{content:"";position:absolute;inset:0;pointer-events:none}
+.sky:before{opacity:.5;background-image:radial-gradient(2px 2px at 15% 20%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 73% 14%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 42% 33%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 88% 40%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 26% 57%,#fff 45%,transparent 60%)}
+.sky:after{background:linear-gradient(180deg,transparent 40%,rgba(10,18,42,.18) 100%)}
+.sun{position:fixed;z-index:-2;width:90px;height:90px;border-radius:50%;left:calc(50% - 45px);top:15%;background:radial-gradient(circle at 35% 35%,#fff9d8,#ffd78b 55%,#ff9b68);box-shadow:0 0 70px 22px rgba(255,208,140,.35);transition:all 1.2s ease}
+.moon{position:fixed;z-index:-2;right:13%;top:17%;width:26px;height:26px;border-radius:50%;background:#f7f4dc;box-shadow:0 0 24px 6px rgba(255,255,220,.28);transition:opacity .8s}
+.cloud{position:fixed;z-index:-1;width:115px;height:32px;border-radius:40px;background:rgba(255,255,255,.52);filter:blur(.3px);opacity:.8}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:42px;height:42px;left:18px;top:-19px}.cloud:after{width:55px;height:52px;right:15px;top:-25px}
+.c1{left:7%;top:31%;transform:scale(.75)}.c2{right:6%;top:40%;transform:scale(.9)}.c3{left:19%;bottom:17%;transform:scale(1.15);opacity:.45}
+.wrap{width:min(100% - 32px,440px);margin:0 auto;padding:26px 0 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.88}
+.time{font-size:12px;padding:8px 11px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.10);backdrop-filter:blur(12px)}
+.profile{text-align:center;padding:18px 12px 20px}
+.avatar{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#fff,#ffffff55);box-shadow:0 12px 36px #07102755}
+.avatar-inner{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e9c9ad,#9eb9d8);font-size:48px;overflow:hidden}
+h1{font-size:27px;letter-spacing:-.04em;margin:0 0 7px;font-weight:800}
+.bio{max-width:310px;margin:0 auto;color:rgba(255,255,255,.86);font-size:13px;line-height:1.55}
+.socials{display:flex;justify-content:center;gap:11px;margin:20px 0 5px}
+.social{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);transition:.2s}
+.social:hover{transform:translateY(-3px);background:rgba(255,255,255,.28)}
+.social svg{width:17px;height:17px;fill:currentColor}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:rgba(255,255,255,.78);margin:21px 4px 9px}
+.link-card{display:block;color:#fff;text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);border-radius:15px;padding:15px 15px;margin:9px 0;box-shadow:0 10px 28px rgba(4,10,30,.12);transition:transform .2s,border-color .2s,background .2s}
+.link-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.19)}
+.card-top{display:flex;align-items:center;gap:11px}
+.link-icon{width:35px;height:35px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.16);font-size:17px}
+.link-title{font-size:14px;font-weight:750;line-height:1.3}
+.link-sub{font-size:11px;color:rgba(255,255,255,.72);margin-top:3px}
+.arrow{margin-left:auto;font-size:18px;opacity:.8}
+.feature{padding:0;overflow:hidden}
+.feature-image{height:125px;background:linear-gradient(120deg,rgba(10,20,45,.05),rgba(10,20,45,.5)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85') center 48%/cover}
+.feature-copy{padding:13px 15px 15px}
+.feature-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+.feature-copy .link-title{font-size:15px;margin-top:5px}
+.feature-copy .link-sub{font-size:12px;margin-top:5px}
+.footer{text-align:center;margin-top:24px;font-size:10px;color:rgba(255,255,255,.62);letter-spacing:.05em}
+.footer a{color:inherit}
+@media(min-width:700px){body{display:grid;place-items:center}.wrap{padding:32px 0;width:min(100% - 32px,440px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="sun" id="sun"></div><div class="moon" id="moon"></div>
+<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<main class="wrap">
+  <div class="topbar"><div class="brand">✦ YOUR BRAND</div><div class="time" id="clock">--:--</div></div>
+  <section class="profile">
+    <div class="avatar"><div class="avatar-inner">👩🏻‍🎨</div></div>
+    <h1>Your Name</h1>
+    <p class="bio">Creative soul • Photographer • Explorer<br>Collecting little moments beneath big skies.</p>
+    <nav class="socials" aria-label="Social links">
+      <a class="social" href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></a>
+      <a class="social" href="https://youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      <a class="social" href="https://pinterest.com/" aria-label="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.7l1.3-5.4s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.3 1 .5 1.8 1.5 1.8 1.8 0 3.1-2.3 3.1-5 0-2.1-1.4-3.7-4-3.7-2.9 0-4.7 2.2-4.7 4.6 0 .8.2 1.4.6 1.9.2.2.2.3.1.6l-.2.8c-.1.3-.3.4-.6.3-1.3-.5-1.9-1.9-1.9-3.5 0-2.6 2.2-5.8 6.7-5.8 3.6 0 6 2.6 6 5.4 0 3.7-2 6.5-5 6.5-1 0-2-.6-2.3-1.2l-.7 2.8c-.2 1-.8 1.9-1.2 2.6A10 10 0 1 0 12 2z"/></svg></a>
+    </nav>
+  </section>
+  <div class="section-label">Featured</div>
+  <a class="link-card feature" href="https://example.com" target="_blank" rel="noopener">
+    <div class="feature-image"></div><div class="feature-copy"><div class="feature-tag">New collection · 2026</div><div class="link-title">Sunrise stories from the mountains</div><div class="link-sub">A little gallery of places, light and unforgettable moments.</div></div>
+  </a>
+  <div class="section-label">Explore my world</div>
+  <a class="link-card" href="https://example.com" target="_blank" rel="noopener"><div class="card-top"><div class="link-icon">📷</div><div><div class="link-title">My Photography Portfolio</div><div class="link-sub">Selected work & visual stories</div></div><span class="arrow">↗</span></div></a>
+  <a class="link-card" href="https://example.com" target="_blank" rel="noopener"><div class="card-top"><div class="link-icon">🛍️</div><div><div class="link-title">Shop Prints & Presets</div><div class="link-sub">Bring a little colour to your space</div></div><span class="arrow">↗</span></div></a>
+  <a class="link-card" href="https://example.com" target="_blank" rel="noopener"><div class="card-top"><div class="link-icon">🗓️</div><div><div class="link-title">Book a Collaboration</div><div class="link-sub">Projects, shoots & partnerships</div></div><span class="arrow">↗</span></div></a>
+  <a class="link-card" href="mailto:hello@example.com"><div class="card-top"><div class="link-icon">✉️</div><div><div class="link-title">Get in Touch</div><div class="link-sub">Let's create something meaningful</div></div><span class="arrow">↗</span></div></a>
+  <footer class="footer">MADE WITH ✦ UNDER THE SAME SKY</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function updateSky(){
+ const d=new Date(),h=d.getHours(),m=d.getMinutes(),t=h+m/60;
+ $('#clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ let bg, sunTop, sunOpacity, moonOpacity, clouds;
+ if(t>=5.5&&t<8){bg='linear-gradient(180deg,#647eae 0%,#b9c4df 54%,#f5b58e 100%)';sunTop='24%';sunOpacity='1';moonOpacity='.12';clouds='.8'}
+ else if(t>=8&&t<16.5){bg='linear-gradient(180deg,#3988c9 0%,#83c7eb 58%,#d3e7ec 100%)';sunTop='9%';sunOpacity='1';moonOpacity='0';clouds='.72'}
+ else if(t>=16.5&&t<19){bg='linear-gradient(180deg,#493d79 0%,#c56b76 58%,#ff9b68 100%)';sunTop='52%';sunOpacity='1';moonOpacity='.08';clouds='.55'}
+ else{bg='linear-gradient(180deg,#090e20 0%,#17264a 60%,#263a62 100%)';sunTop='9%';sunOpacity='0';moonOpacity='1';clouds='.18'}
+ $('#sky').style.background=bg;$('#sun').style.top=sunTop;$('#sun').style.opacity=sunOpacity;$('#moon').style.opacity=moonOpacity;
+ document.querySelectorAll('.cloud').forEach(c=>c.style.opacity=clouds);
+}
+updateSky();setInterval(updateSky,30000);
+</script>
+</body>
+</html>
